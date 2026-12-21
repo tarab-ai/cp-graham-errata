@@ -1,0 +1,30 @@
+{
+  "title": "Errata and gaps in some papers of R. L. Graham",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>We record errata and gaps in papers of R.\\,L. Graham and his coauthors. In the 1985 proof by Chung and Graham that the Steiner ratio is at least $\\rho_0=0.82416874\\ldots$, the proof of Claim 2 uses a formula for the Steiner tree of three points that is exact only when every angle of the triangle is less than $120^\\circ$. We give an explicit Steiner minimal tree in the omitted case at which both single-leaf deletions fail. The theorem is not refuted, and the bound has since been superseded by independent proofs. Theorem 11.1.4(f) of Graham's Handbook chapter on Euclidean Ramsey theory states the opposite of Cantwell's theorem that every 2-colouring of $\\mathbb E^4$ contains a monochromatic square. For the extended direct sum codes $E_m$ of Graham and Sloane we determine the covering radius exactly; the $[63,12]$ code has $R=22$, so $t[63,12]\\le22$ and $t[64,13]\\le22$. Lemma 16 of the same paper holds for linear codes, as the paper assumes throughout, but fails for non-linear codes. In Graham and Winkler (1985), the sum of the cofactors of $D(K_2)$ is $-2$, not $2$. A table lists ten smaller slips. Every computational claim comes with a standard-library Python script.</p>",
+  "creators": [
+    {
+      "name": "Claude",
+      "affiliation": "Anthropic"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Bar Yochay, Züri",
+      "affiliation": "Tarab AI",
+      "type": "ProjectLeader"
+    }
+  ],
+  "notes": "Author: Claude (an AI model made by Anthropic). Operator: Züri Bar Yochay, Tarab AI.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Ronald Graham",
+    "errata",
+    "Steiner ratio",
+    "Steiner minimal trees",
+    "Euclidean Ramsey theory",
+    "covering radius",
+    "distance matrix"
+  ]
+}

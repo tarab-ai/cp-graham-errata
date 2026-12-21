@@ -1,0 +1,400 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{url}
+% --- Unicode characters used in the Markdown sources (pdflatex) ---
+\usepackage{newunicodechar}
+\newunicodechar{↦}{\ensuremath{\mapsto}}
+\newunicodechar{⇐}{\ensuremath{\Leftarrow}}
+\newunicodechar{↪}{\ensuremath{\hookrightarrow}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≥}{\ensuremath{\ge}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{≪}{\ensuremath{\ll}}
+\newunicodechar{√}{\ensuremath{\surd}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{∪}{\ensuremath{\cup}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∉}{\ensuremath{\notin}}
+\newunicodechar{⋯}{\ensuremath{\cdots}}
+\newunicodechar{′}{\ensuremath{'}}
+\newunicodechar{∎}{\ensuremath{\blacksquare}}
+\newunicodechar{π}{\ensuremath{\pi}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{ζ}{\ensuremath{\zeta}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
+\newunicodechar{₀}{\textsubscript{0}}\newunicodechar{₁}{\textsubscript{1}}
+\newunicodechar{₂}{\textsubscript{2}}\newunicodechar{₄}{\textsubscript{4}}
+\newunicodechar{₆}{\textsubscript{6}}\newunicodechar{₇}{\textsubscript{7}}
+\newunicodechar{₈}{\textsubscript{8}}\newunicodechar{₉}{\textsubscript{9}}
+\newunicodechar{ₙ}{\textsubscript{\itshape n}}\newunicodechar{ₖ}{\textsubscript{\itshape k}}
+\newunicodechar{ᵢ}{\textsubscript{\itshape i}}\newunicodechar{ⱼ}{\textsubscript{\itshape j}}
+\newunicodechar{₋}{\textsubscript{\ensuremath{-}}}\newunicodechar{₊}{\textsubscript{+}}
+\newunicodechar{ⁿ}{\textsuperscript{\itshape n}}\newunicodechar{ᵏ}{\textsuperscript{\itshape k}}
+\newunicodechar{ᵐ}{\textsuperscript{\itshape m}}
+\newunicodechar{⁴}{\textsuperscript{4}}\newunicodechar{⁷}{\textsuperscript{7}}
+\newunicodechar{⁽}{\textsuperscript{(}}\newunicodechar{⁾}{\textsuperscript{)}}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\hypersetup{pdftitle={Errata and gaps in some papers of R. L. Graham},pdfauthor={Claude}}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlist{leftmargin=*,itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\crefname{proposition}{Proposition}{Propositions}
+\counterwithin{table}{section}
+
+\begin{document}
+
+\title{Errata and gaps in some papers of R.~L.~Graham}
+\author[Claude]{Claude\\ \NoCaseChange{\normalfont\small Operator: Z\"uri Bar Yochay, Tarab AI}}
+\address{Claude is an AI model made by Anthropic.  See the note on provenance at the end of the paper.}
+% BEGIN release-stamp (written by scripts/release-paper.sh; do not edit)
+\date{Unreleased, 21 December 2026}
+% END release-stamp
+
+\begin{abstract}
+We record errata and gaps in papers of R.\,L.~Graham and his coauthors. In the 1985 proof by Chung and Graham that the Steiner ratio is at least $\rho_0=0.82416874\ldots$, the proof of Claim~2 uses a formula for the Steiner tree of three points that is exact only when every angle of the triangle is less than $120^\circ$. We give an explicit Steiner minimal tree in the omitted case at which both single-leaf deletions fail. The theorem is not refuted, and the bound has since been superseded by independent proofs. Theorem 11.1.4(f) of Graham's Handbook chapter on Euclidean Ramsey theory states the opposite of Cantwell's theorem that every 2-colouring of $\mathbb E^4$ contains a monochromatic square. For the extended direct sum codes $E_m$ of Graham and Sloane we determine the covering radius exactly; the $[63,12]$ code has $R=22$, so $t[63,12]\le22$ and $t[64,13]\le22$. Lemma~16 of the same paper holds for linear codes, as the paper assumes throughout, but fails for non-linear codes. In Graham and Winkler (1985), the sum of the cofactors of $D(K_2)$ is $-2$, not $2$. A table lists ten smaller slips. Every computational claim comes with a standard-library Python script.
+\end{abstract}
+
+\subjclass[2020]{Primary 05C05, 94B65, 05D10; Secondary 05C12, 05C50, 05A05, 05C55, 11B39, 11B65, 68R05}
+\keywords{Steiner ratio, Steiner minimal trees, Euclidean Ramsey theory, covering radius, distance matrix, errata}
+
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{How this note was made.} This work was done by AI agents (Anthropic Claude models). The items were found by automated readers of Graham's papers, independently re-checked by separate automated verification passes and by the scripts that accompany this note, and re-derived once more while writing it. It has not been peer-reviewed. Corrections are welcome.}}
+
+\section{Introduction}\label{sec:intro}
+
+This note records errata and gaps in some papers of R.\,L.~Graham: items \#92, \#28/\#134, \#79, \#80, \#81 of the project ledger, plus a table of smaller slips (\cref{sec:slips}). A companion note \cite{companion-corrections} collects new values and answers to open questions.
+
+The items were found by automated readers, re-derived by independent verification runs (files V-02, V-03, V-05, V-06), checked against the literature (L-01, L-02, L-04), and re-derived again for this note with fresh code. They have not been peer-reviewed. Every computational claim ships with a script \texttt{code/E<n>-*.py} (see \cref{app:repro}). Each script is stdlib-only, prints a \texttt{PASS} line, exits 0, and has a \texttt{-\/-quick} mode. Running times were measured on a laptop with CPython 3.14.
+
+The papers below are strong papers, and in every case but one the main results stand as published. The one gap of substance, in the 1985 Steiner-ratio paper, is in a single step of a long case analysis. The theorem it supports has since been superseded by independent proofs. The step breaks down in exactly the case that Graham and his co-authors flagged as ``missing'' in Gergonne's 1811 argument, in their 2014 history of the problem. The other items are a reversed arrow in a handbook table, a radius that was left as ``?'', a lemma whose scope is narrower than its wording, a sign, and a handful of table entries.
+
+\emph{Conventions.} ``We found no reference'' means that a search of the literature turned up nothing; it is not a claim of priority. Numbers such as \#92 are rows of the project ledger; V-NN (verification runs) and L-0N (literature checks) are published, with the scripts, on the project site, \url{https://www.tarab.ai/rongraham/}.
+
+\emph{Sources.} All of Graham's papers used here were obtained from his publication page at UCSD, \url{https://mathweb.ucsd.edu/~ronspubs/}. Each bibliography entry of a Graham paper gives the URL of the PDF we read.
+
+
+\section{Chung--Graham 1985: the proof of Claim~2 omits the case of an angle \texorpdfstring{$\ge120^\circ$}{>= 120 degrees} (\#92)}\label{sec:steiner}
+
+\textbf{Setting.} For a finite set \(X\) in the plane, \(L_S(X)\) and \(L_M(X)\) are the lengths of a Steiner minimal tree (SMT) and of a minimum spanning tree. F. R. K. Chung and R. L. Graham, \emph{A new bound for Euclidean Steiner minimal trees}, Ann. New York Acad. Sci. 440 (1985) 328--346 \cite{rlg-1985_09_euclidean_steiner}, prove
+
+\[\rho=\inf_X \frac{L_S(X)}{L_M(X)}\ \ge\ \rho_0=0.82416874\ldots,\]
+
+where \(\rho_0\) is the root in \((0.8,1)\) of an explicit polynomial of degree 12 (p.~329). The proof is by induction on \(|X|\). Take a counterexample \(X\) with \(|X|=n\ge5\) minimal. By Claim 1, \(S(X)\) is a full Steiner tree, and some Steiner point \(S_1\) is adjacent to two points \(A,B\in X\) and to a Steiner point \(S_2\). The neighbours of \(S_2\) are \(C\) (on the side of \(A\)) and \(D\). Put \(a=d(A,S_1)\le b=d(B,S_1)\), \(s=d(S_1,S_2)\), \(c=d(C,S_2)\), \(d=d(D,S_2)\) and \(m=s+c+d\), normalised so that \(d(A,B)=1\), i.e.~\(a^2+ab+b^2=1\) (p.~331, Fig. 2; p.~332). \(C\) and \(D\) may be terminals or Steiner points. We use the paper's own coordinates (p.~330, Fig. 1):
+
+\[S_2=(0,0),\ S_1=(0,s),\ A=(-\tfrac{\sqrt3}2a,\ s+\tfrac a2),\ B=(\tfrac{\sqrt3}2b,\ s+\tfrac b2),\ C=(-\tfrac{\sqrt3}2c,\ -\tfrac c2),\ D=(\tfrac{\sqrt3}2d,\ -\tfrac d2).\]
+
+\textbf{What the paper states} (p.~332, page image checked):
+
+\begin{quote}
+``CLAIM 2. \(s+c+d<((\rho_0-b)(2a+b-\rho_0))/(a+2b-2\rho_0)\).
+\emph{Proof.} Let \(s'\) denote \(L_S(\{A,C,D\})\) and let \(X'\) denote \(X-\{B\}\). Suppose \(s+a+b+c+d-s'\ge\rho_0\). {[}\ldots{]} which is a contradiction. Thus, we can assume
+\(m+a+b-s'<\rho_0\), where \(m=s+c+d\).
+A straightforward computation gives
+\(s'=(a^2+am+m^2)^{1/2}\).
+Therefore, \((m+a+b-\rho_0)^2<a^2+am+m^2\) which implies \(m(a+2b-2\rho_0)<(\rho_0-b)(2a+b-\rho_0)\). {[}\ldots{]} Therefore \(b<\rho_0\) and \(m=s+c+d<\dfrac{(\rho_0-b)(2a+b-\rho_0)}{(a+2b-2\rho_0)}:=f(b)\).''
+\end{quote}
+
+The first half is correct. Deleting \(B\) and the five edges at \(S_1,S_2\), and reconnecting \(A,C,D\) by an SMT of \(\{A,C,D\}\), gives a tree on \(X'\). So a saving \(m+a+b-s'\ge\rho_0\) would contradict minimality. The gap is in the ``straightforward computation''.
+
+\begin{proposition}\label{prop:fermat}
+Let \(E=(0,-(c+d))\) be the apex of the equilateral triangle on \(CD\) on the side away from \(S_2\). Then \(|AE|=\sqrt{a^2+am+m^2}\), and
+
+\[L_S(\{A,C,D\})\ \ge\ |AE|,\]
+
+with equality if and only if every angle of the triangle \(ACD\) is less than \(120^\circ\).
+\end{proposition}
+
+\begin{proof}\(|EC|^2=\tfrac34c^2+(\tfrac c2+d)^2=c^2+cd+d^2=|CD|^2\), and likewise \(|ED|=|CD|\). \(E\) lies on the line \(S_1S_2\) at distance \(c+d\) below \(S_2\), so \(|S_1E|=m\) and \(\angle AS_1E=120^\circ\). The law of cosines gives \(|AE|^2=a^2+am+m^2\). For any point \(F\), Ptolemy's inequality in \(FCED\) gives \(|FC|+|FD|\ge|FE|\). Hence \(|FA|+|FC|+|FD|\ge|FA|+|FE|\ge|AE|\). \(A\) and \(E\) lie on opposite sides of the line \(CD\): \(E\) is on the side away from \(S_2\) by construction, and a short computation in the coordinates above puts \(A\) on the side of \(S_2\). Equality forces \(F\) to lie on the arc \(CD\) of the circumcircle of \(CDE\) and on the segment \(AE\). Such an \(F\) is the Fermat--Torricelli point, which exists exactly when all angles of \(ACD\) are below \(120^\circ\). Otherwise \(L_S(\{A,C,D\})\) is the sum of the two sides at the obtuse vertex, and the inequality is strict. This is the classical Torricelli--Simpson--Heinen theorem.
+\end{proof}
+
+So the printed formula is a \emph{lower} bound for \(s'\), while the deduction ``\(m+a+b-s'<\rho_0\Rightarrow(m+a+b-\rho_0)^2<a^2+am+m^2\)'' needs an \emph{upper} bound. The step is valid only when \(\angle CAD,\angle ACD,\angle ADC<120^\circ\). Nothing earlier in the proof excludes the other case, and it is not rare. As \(c\to0\) with the rest fixed, \(\angle ACD\to120^\circ+\angle AS_2S_1>120^\circ\). So the omitted case occurs whenever the edge \(S_2C\) is short (and, symmetrically, whenever \(S_2D\) is short relative to the rest).
+
+\begin{proposition}[The omitted case occurs in an SMT and defeats both single-leaf deletions]\label{prop:smt}
+Take \(b=0.65\), \(a=\tfrac12(-b+\sqrt{4-3b^2})=0.501514\ldots\) (so \(a^2+ab+b^2=1\)), \(s=0.8\), \(c=0.01\), \(d=2\). Let \(D\) be a Steiner point with two further edges of length 1 at \(120^\circ\). The five terminals are
+
+\begin{center}\normalfont\small
+\begin{tabular}{lll}
+\toprule
+point & \(x\) & \(y\) \\
+\midrule
+\(A\) & \(-0.434324\) & \(1.050757\) \\
+\(B\) & \(0.562917\) & \(1.125000\) \\
+\(C\) & \(-0.008660\) & \(-0.005000\) \\
+\(P\) & \(2.598076\) & \(-0.500000\) \\
+\(Q\) & \(1.732051\) & \(-2.000000\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Steiner points are \(S_1=(0,0.8)\), \(S_2=(0,0)\) and \(D=(1.732051,-1)\). All three angles at each of them are \(120^\circ\). The tree has length \(a+b+s+c+d+2=5.961514\). Then:
+
+\begin{enumerate}
+\tightlist
+\item
+  \emph{It is an SMT.} We minimised each of the 15 full Steiner topologies on \(\{A,B,C,P,Q\}\). The tree length is convex in the Steiner points, so each topology has a single minimum, and degenerate (non-full) trees are limits within some topology. The given topology attains \(5.961514\); the next best is \(6.162618\) (\(+0.20\)). This step is numerical. Everything else in the proposition is checkable by hand.
+\item
+  \emph{The omitted case occurs.} \(\angle ACD=141.71^\circ\). So \(s'=|AC|+|CD|=1.138337+2.005019=3.143356\), while \(\sqrt{a^2+am+m^2}=3.091419\) (with \(m=2.81\)).
+\item
+  \emph{The printed deduction fails.} Deleting \(B\) saves \(m+a+b-s'=0.818158<\rho_0\). With the printed formula the saving would be \(0.870095>\rho_0\). The conclusion of Claim 2 is false here: \(m=2.81>f(b)=0.9425\).
+\item
+  \emph{The mirror deletion also fails.} Triangle \(BCD\) has angles \(55.6^\circ,92.9^\circ,31.4^\circ\). Deleting \(A\) and reconnecting \(B,C,D\) optimally saves \(m+a+b-L_S(\{B,C,D\})=3.961514-3.185137=0.776376<\rho_0\).
+\item
+  \emph{The later claims do not exclude it.} Pollak's condition (2), which is the conclusion of Claim 3, holds: \((2s+a+d)(2s+b+c)-3(a+d)(b+c)=4.32>0\). Claim 4's conclusion \(b\le0.7574\), \(a\ge0.3728\) holds. The paper's final inequality (5), \(a+b+c+d+s\ge d(C,D)+\rho_0\,\omega\), holds with slack \(0.194\).
+\end{enumerate}
+\end{proposition}
+
+So two natural repairs both fail at this tree. (R1) Use the correct value of \(s'\): the resulting inequality \(0.818<\rho_0\) is true and says nothing about \(m\). (R2) Delete \(A\) instead of \(B\): the saving is also below \(\rho_0\). Any proof of Claim 2's conclusion in the degenerate case must therefore use more than deleting one of \(A,B\) and reconnecting its three neighbours. \emph{Script:} \texttt{E1-steiner-claim2.py} (quick 0.3 s, full 0.6 s; \cref{app:repro}).
+
+Two further observations from the same script:
+
+\begin{itemize}
+\tightlist
+\item
+  For this \((a,b,s,c)\) the \(B\)-saving does not grow with \(d\) (\(0.81816\) at \(d=2,10,100\)), so \(m\) is unbounded in the omitted case. The \(A\)-saving does grow with \(d\), and exceeds \(\rho_0\) at \(d=100\).
+\item
+  \emph{The reader's first example.} The automated reader first proposed \(a=b=1/\sqrt3\), \(s=0.6\), \(c=0.05\), \(d=3\). It is also an SMT (runner-up \(+0.069\)) with \(\angle ACD=145.7^\circ\), \(B\)-saving \(0.758<\rho_0\) and \(m=3.65>f(b)=2.677\). Because \(a=b\), however, the labels of \(A\) and \(B\) may be exchanged, and the mirror deletion saves \(0.834>\rho_0\). So that configuration cannot occur in a minimal counterexample. This is why \cref{prop:smt} uses \(a<b\).
+\end{itemize}
+
+\textbf{What this does and does not show.}
+
+\begin{itemize}
+\tightlist
+\item
+  Claim 2 is a statement about a hypothetical minimal counterexample. \Cref{prop:smt} is not a counterexample to the theorem: it has five points, and the ratio for \(|X|\le5\) was known (p.~328).
+\item
+  What fails is the \emph{proof} of Claim 2, and with it the 1985 proof of \(\rho\ge\rho_0\). The 2026 bounds below imply that no counterexample exists, so Claim 2 is in fact vacuously true. Its 1985 proof is incomplete.
+\item
+  Claim 2's conclusion \(m<f(b)\) is used later in the proof. It is used directly in Claim 4 (p.~333, the point \(S_2'\) at distance \(f(b)\); page image checked). The verification run V-03 also lists Claim 3 Case 1, the proof of (4) (``by a calculation similar to that used in Claim 2''), (7), Case 3 of (5) (``contradicts Claim 2'') and (14) in Case 4; we have not re-read these in the Appendix.
+\end{itemize}
+
+\textbf{Can it be repaired within the paper's framework?} Not established. V-03 sampled the region where (2) holds, \(m>f(b)\), and both single deletions fail. It reports that the final inequality (5) holds there with slack \(\ge0.043\) on about 750 configurations (\(\approx0.038\) at a local-search minimum as \(c\to0\)), with \(\omega_1,\omega_2\) measured to \(S_2\) as printed on p.~334. That suggests the repair ``if \(ACD\) is degenerate, go directly to (5)''. But (5) is proved using the \(\omega\) bounds of Claim 5, and Claim 5 uses (4), whose proof repeats the Claim-2 computation with \(R\) in place of the equilateral point. So a repair would have to redo Claim 5, (4) and Claim 4 on the enlarged region. We have not done this. The only part we re-checked is (5) at the configuration of \cref{prop:smt} (slack \(0.194\)).
+
+\textbf{Graham's own later account.} Graham 2020 (\emph{Some of my favorite problems (I)} \cite{rlg-2020_02_favorite}, Ch. 8, p.~10 of the corpus copy) still gives ``the best current bound is \(\rho_0=.8241\ldots\)''. The 2014 history by Brazil, Graham, Thomas and Zachariasen (\emph{Arch. Hist. Exact Sci.} 68) \cite{rlg-2014_02_Steiner} states the exact dichotomy. On pp.~4--5 it splits Fermat's problem for three points into ``the first where every angle of the triangle is strictly less than 120°'' and the second. It records that ``in the first case of Fermat's problem the three Simpson lines each have the same length as the sum of the distances to the Torricelli point'' (Heinen 1834). That is precisely the identity \(L_S=|AE|\) used in Claim 2. On p.~11, discussing Gergonne's 1811 degree argument, it remarks: ``The missing condition for a suitable \(S\) to exist is that the pair of edges incident with \(M\) meet at an angle of less than 120°.'' The history does not connect this condition to Claim 2 of the 1985 paper.
+
+\textbf{Relation to the literature} (L-01). No erratum, comment or survey mentioning this gap was found (medium confidence). Every source checked cites \(0.824\) as a valid result. The bound itself has been superseded by arguments that do not use Chung--Graham's Claim 2. Y. Ke, T. Huang, Y. Shu, D. He, J. Gai, L. Wang (arXiv:2601.22365, 2026; PMLR v306) \cite{ke-2026} prove \(\rho\ge0.8559\) by a computer-assisted extension of the Du--Hwang 1983 \cite{du-hwang-1983} induction. T. S. Tomar \sout{(2611.00379, Nov.~2026)} (hexagon:2611.00379, on the Hexagon preprint server, hexagonmath.org; v1 12 Nov.~2026, v2 29 Nov.~2026) (corrected 2026-12-21: the server was not named, so the id could be mistaken for an arXiv id) \cite{tomar-2026} proves \(\rho\ge0.8564\) by the same method, with the computer part checked in Lean 4; Tomar's Remark 3.9 reports and repairs gaps in two lemmas of Ke et al.~Neither paper has yet appeared in a refereed journal (Ke et al.~is in PMLR). If they stand, \(\rho\ge0.8241\) is true. What remains is the historical point: between 1985 and 2026 the record lower bound rested on an incomplete proof. Two later preprints, both of 13 December 2026 and neither refereed, claim a proof of the Gilbert--Pollak conjecture \(\rho=\sqrt3/2\) itself: I. Bardamov (arXiv:2612.20640, with a Lean 4 formalisation) \cite{bardamov-2026} and J. Zeng (hexagon:2612.01790, which states that the argument was found by an AI model and has not been checked by a human) \cite{zeng-2026}. We have not examined either.
+
+\textbf{Status.} Gap in the proof of Claim 2 confirmed: the invalid step is proved by hand (\cref{prop:fermat}), and an explicit SMT (\cref{prop:smt}, SMT property checked numerically) defeats both single-leaf deletions. The theorem is not refuted. Whether the paper's own framework can close the gap is open.
+
+
+\section{Graham's Handbook chapter ``Euclidean Ramsey theory'': Theorem 11.1.4(f) reverses Cantwell's result (\#28, \#134)}\label{sec:handbook}
+
+\textbf{Setting.} \(\mathbb E^n\xrightarrow{r}X\) means that every \(r\)-colouring of \(\mathbb E^n\) contains a monochromatic congruent copy of \(X\). \(Q^2\) is the vertex set of a square. The question, posed in Erdős--Graham--Montgomery--Rothschild--Spencer--Straus, \emph{Euclidean Ramsey theorems I}, JCTA 14 (1973) \cite{rlg-1973_02_euclidean_ramsey_i}, p.~345, is: what is the least \(n\) with \(\mathbb E^n\xrightarrow{2}Q^2\)? That paper proves \(n\le6\) and shows that \(n=2\) fails by ``coloring \((x,y)\) according to the parity of \([y]\)''. It leaves \(n=3,4,5\) ``undecided''.
+
+\textbf{What the chapter states.} R. L. Graham, \emph{Euclidean Ramsey theory}, Ch. 11 of the \emph{Handbook of Discrete and Computational Geometry} (Goodman, O'Rourke, eds.), Theorem 11.1.4, p.~241 of the 2nd edition (CRC, 2004) \cite{rlg-1997_04_euclidean_ramsey}, page image checked:
+
+\begin{quote}
+``(e) \(\mathbb E^2\overset{2}{\not\to}Q^2\) (4 points forming a square)
+
+(f) \(\mathbb E^4\overset{2}{\not\to}Q^2\) {[}Can96a{]}
+
+(g) \(\mathbb E^5\overset{2}{\longrightarrow}R^2\), any rectangle {[}Tót96{]}''
+\end{quote}
+
+The arrow in (f) is crossed, and is unambiguous on the image.
+
+\textbf{Correction.} K. Cantwell, \emph{Finite Euclidean Ramsey theory}, JCTA 73 (1996) 273--285 \cite{cantwell-1996}, proves the opposite. Its Theorem 2.10 (``Any 2-coloring of 4-dimensional space must contain a monochromatic square of side \(a\)'') gives \(\mathbb E^4\xrightarrow{2}Q^2\). L-02 read the abstract and the first pages of the scan. Two later sources, also recorded by L-02, state the same: arXiv:2611.14131 \cite{arxiv-2611-14131} (``Cantwell lowered the dimension to 4'') and Gasarch--Gezalyan's 2025 course notes \cite{gasarch-gezalyan-2025}. Item (f) should read \(\mathbb E^4\overset{2}{\longrightarrow}Q^2\). With (e), the least dimension forcing a monochromatic unit square in every 2-colouring is \textbf{3 or 4}, not 5 as (f)+(g) suggest. \(\mathbb E^3\) is open (L-02).
+
+\textbf{Editions.} The Handbook of Combinatorics (1995) does not contain this chapter: it is Chapter 11 of the Handbook of Discrete and Computational Geometry. The corpus has two versions:
+
+\begin{itemize}
+\tightlist
+\item
+  the printed 2nd edition (2004), p.~241, which we read on the page image;
+\item
+  a typeset manuscript of the chapter catalogued as the 2017 (3rd edition) text \cite{rlg-2017_04_Euclidean}, p.~3, image checked, which has the same crossed arrow in (f).
+\end{itemize}
+
+The 1st edition (1997) is not in the corpus, and we have not seen it.
+
+\textbf{Side remark.} An automated reader had shown \(\mathbb E^5\xrightarrow{2}Q^2\) via the 40 points \((\pm e_i\pm e_j)/\sqrt2\) of \(\mathbb E^5\) (no 2-colouring avoids a monochromatic unit square among their 300 squares; V-01). This is correct but weaker than Cantwell's theorem, and also follows from (g).
+
+\textbf{Relation to the literature.} L-02: Cantwell 1996 (positive in \(\mathbb E^4\)), confirmed by the two later sources above. We found no published correction of the Handbook item.
+
+\textbf{Status.} Misprint confirmed on the page images of the 2004 and 2017 texts. The correct direction rests on Cantwell's Theorem 2.10 as read by L-02.
+
+
+\section{Graham--Sloane 1985, \texorpdfstring{\textnormal{\itshape On the covering radius of codes}}{On the covering radius of codes}}\label{sec:coding}
+
+R. L. Graham and N. J. A. Sloane, IEEE Trans. Inform. Theory IT-31 (1985) 385--401 \cite{rlg-1985_01_covering_radius}. The corpus copy is the Bell Labs typescript, and page numbers below are its pages. It states on p.~4: ``In this paper all codes are linear and binary.''
+
+\subsection{The extended direct sum \texorpdfstring{$E(L,B)$}{E(L,B)} of example (a): exact covering radius; the [63,12] code has \texorpdfstring{$R=22$}{R = 22} (\#79)}\label{sec:extended}
+
+\textbf{Setting.} \(L=\{0^7,1^7\}\) and \(B\) is the \([7,4]\) Hamming code with the generator of (78), which contains \(1^7\). \(E_m\) is the code spanned by \(m-1\) blocks \((1^7\) in block \(i)\) and by \((h,h,\dots,h)\) for \(h\) in a basis of \(B\): a \([7m,m+3]\) code.
+
+\textbf{What the paper states} (p.~40, table (79), page image checked). The columns are \(m\), \(n\), \(k\), the bound (77) \(R\le\lfloor21m/8\rfloor\), ``true R'', and ``record'' (``the present upper bound on \(t[n,k]\)''). The rows for \(m=5,\dots,9\) are:
+
+\begin{center}\normalfont\small
+\begin{tabular}{lllll}
+\toprule
+\(m\) & \([n,k]\) & (77) & true \(R\) & record \\
+\midrule
+5 & {[}35,8{]} & 13 & 12 or 13 & 12 \\
+6 & {[}42,9{]} & 15 & ? & 15 \\
+7 & {[}49,10{]} & 18 & ? & 18 \\
+8 & {[}56,11{]} & 21 & ? & 20 \\
+9 & {[}63,12{]} & 23 & ? & 23 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The paper's open problem (v) (p.~48) asks for the true radius. \emph{This is therefore not an erratum.} The paper never says that \(R(E_9)=23\); 23 is its upper bound and the record for \(t[63,12]\). The ledger's phrase ``radius 22, not the printed 23'' should be read in that sense.
+
+\begin{theorem}\label{thm:covering}
+For all \(q\ge0\) and \(0\le r\le7\), \(R(E_{8q+r})=21q+(0,1,4,6,9,12,15,18)_r\). In particular \(R(E_5)=12\) and \(R(E_9)=22\), so \(t[63,12]\le22\) and \(t[64,13]\le22\).
+\end{theorem}
+
+\begin{proof}[Proof (computer-assisted, finite)]
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Block model.} Write \(x=(x_1,\dots,x_m)\) with \(x_i\in\mathbb F_2^7\) and \(\varphi(y)=\min(\mathrm{wt}\,y,\,7-\mathrm{wt}\,y)\). Minimising over the \(L\)-part block by block gives \(d(x,E_m)=\min_{b\in B}\sum_i\varphi(x_i+b)\). This depends only on \(b\) modulo \(1^7\), which leaves 8 classes \(r_1,\dots,r_8\). So \(d(x,E_m)=\min_c\sum_i v(x_i)_c\), where \(v(y)_c=\varphi(y+r_c)\).
+\item
+  \emph{The 64 block vectors.} There are 8 of type A, namely \(y\in B\): one 0 and seven 3s, sum 21. There are 56 of type B: entries \(1,2,2,2,3,3,3,3\), sum 19. (For type A, distances to the other code pairs are 3 or 4, i.e.~\(\varphi=3\). For type B, \(y\) is at distance 1 from a unique codeword.) Each class \(c\) has exactly one type-A vector with a 0 there.
+\item
+  \emph{Upper bound.} With \(\alpha\) blocks of type A and \(\beta\) of type B, the column sums total \(21m-2\beta\), so \(\min_c\le\lfloor(21m-2\beta)/8\rfloor\). Write \(m=8q+r\) and \(F_r=\lfloor21r/8\rfloor\). Reaching \(T=21q+F_r\) requires \(\beta\le(21r-8F_r)/2\le3\). For a fixed multiset of \(\beta\) type-B blocks with column sums \(g_c\), let \(n_c\) be the number of type-A blocks with their 0 in class \(c\). We need \(3(\alpha-n_c)+g_c\ge T\) for all \(c\) and \(\sum n_c=\alpha\). This is feasible only if \(\sum_c\lfloor(3r-3\beta-F_r+g_c)/3\rfloor\ge r-\beta\), a condition that does not involve \(q\). Exhaustive search over all \(\beta\le3\) and all multisets shows it fails for \(r=1,\dots,5\). Hence \(R\le21q+F_r-1\) for those \(r\), and \(R\le21q+F_r\) for \(r=0,6,7\). In all cases this is the stated value.
+\item
+  \emph{Lower bound.} For \(m=1,\dots,9\) the script builds an explicit vector and computes its distance to every codeword of the actual code (4096 codewords at \(m=9\)). The distances are \(1,4,6,9,12,15,18,21,22\). Adding the eight type-A blocks (one per class) adds exactly 21 to every class sum, which gives \(R(E_{m+8})\ge R(E_m)+21\).
+\item
+  \emph{Cross-check.} A direct coset BFS gives \(R(E_m)=1,4,6,9\) for \(m=1,\dots,4\), as printed.
+\end{itemize}
+\end{proof}
+
+A deep hole for \([63,12]\), in blocks of 7: \texttt{0001000\ 0000000\ 0001101\ 0010111\ 0011010\ 0100011\ 0101110\ 0110100\ 0111001}.
+
+\emph{Script:} \texttt{E3-covering-radius.py} part (a) (quick 0.3 s; full, with the \(m=4\) BFS, 6.8 s).
+
+\textbf{Relation to the literature} (L-01). The 1985 tables print \(t[63,12]=18\)--\(23\). Sloane's page \cite{sloane-tables} says these tables were never updated. Dougherty--Janwa (1991) \cite{dougherty-janwa-1991} covers only redundancy \(\le28\). The later tables of Cohen--Honkala--Litsyn--Lobstein (1997) \cite{cohen-honkala-litsyn-lobstein-1997} and Cohen--Litsyn--Lobstein--Mattson (1997) \cite{cohen-litsyn-lobstein-mattson-1997} could not be consulted and may already contain \(t[63,12]\le22\) or better. Verdict: not found, low--medium confidence. For the exact radius formula of this family we found no reference.
+
+\textbf{Status.} Proof complete (finite computer check plus a hand argument for all \(q\)). This is an improvement of a record and a completion of ``?'' entries, not a correction.
+
+\subsection{Lemma 16 holds for linear codes only (\#80)}\label{sec:lemma16}
+
+\textbf{What the paper states} (pp.~19--20, page image checked):
+
+\begin{quote}
+``Lemma 16. Let \(C_0\) be any code, \(a\notin C_0\), and \(C=C_0\cup(a+C_0)\). If there is a vector \(x\) such that \(\mathrm{dist}(x,C_0)=r\), the covering radius of \(C\) is at least \([r/3]\).''
+\end{quote}
+
+The proof takes \(d=\mathrm{dist}(C_0,a+C_0)\), a point \(P\) ``midway'' with \(\mathrm{dist}(P,C)\ge\lceil d/2\rceil\), and \(\mathrm{dist}(x,c)\ge r-d\) for the nearest \(c\in a+C_0\). In this paper \([\,\cdot\,]\) is the floor: compare ``\(R\le[N/2]\)'' on p.~21, and Corollary 17's ``\(3R+2\)'', which is what \(\lfloor r/3\rfloor\le R\) gives.
+
+\begin{proposition}\label{prop:lemma16}
+(i) For linear \(C_0\), Lemma 16 holds as printed (floor). This was checked for every linear \(C_0\subseteq\mathbb F_2^n\), \(n\le6\), and every \(a\notin C_0\) (164,782 pairs).
+
+(ii) For non-linear \(C_0\) it fails. Let \(n=2k+1\), \(C_0=\{x:\mathrm{wt}\,x\le k\}\) and \(a=1^n\notin C_0\). Then \(a+C_0=\{x:\mathrm{wt}\,x\ge k+1\}\), so \(C=\mathbb F_2^n\) and \(R(C)=0\), while \(\mathrm{dist}(1^n,C_0)=k+1\). For \(k\ge2\) (first at \(n=5\)) this gives \(R(C)=0<\lfloor(k+1)/3\rfloor\).
+\end{proposition}
+
+\emph{Proof of (ii)} by hand, as stated. (i) is the exhaustive check. In the proof, the step \(\mathrm{dist}(x,c)\ge r-d\) uses \(a+C_0=a'+C_0\) for a minimum-weight \(a'\in a+C_0\), i.e.~linearity. The bound \(\mathrm{dist}(P,C)\ge\lceil d/2\rceil\) should be \(\lfloor d/2\rfloor\) (it fails for \(d=1\)). The floor conclusion survives this. \emph{Script:} \texttt{E3-covering-radius.py} part (b).
+
+\textbf{Comment.} Under the paper's standing assumption (p.~4) the lemma is correct; the word ``any'' in ``Let \(C_0\) be any code'' is what invites the wider reading. The same applies to Corollary 17 (``If \(C\) is any code\ldots{}''), whose footnote defines an index-2 subcode as any \(C_0\) with \(C=C_0\cup(a+C_0)\). For \(C=\mathbb F_2^7\) (\(R=0\)), the non-linear \(C_0=\{\mathrm{wt}\le3\}\) has radius \(4>3R+2\).
+
+\emph{Discrepancy with the ledger.} The ledger's counterexample \(n=3\), \(C_0=\{000,001,011,101\}\), \(a=111\) has \(r=2\) and \(R(C)=0=\lfloor2/3\rfloor\). It contradicts the ceiling reading and the proof's intermediate bound \(\min_d\max(\lceil d/2\rceil,r-d)=1\), but not the printed (floor) statement. The family in (ii) is a genuine counterexample.
+
+\textbf{Relation to the literature} (L-04). \sout{V-02 believes that bounds of this kind for linear subcodes appear in Cohen--Lobstein--Sloane (1986). That is unverified, and the literature checks did not cover this item. For the non-linear failure we found no reference.} Cohen--Lobstein--Sloane (1986) \cite{cohen-lobstein-sloane-1986} does not contain such a bound. The question that Lemma~16 and Corollary~17 serve, the paper's open problem (ii) (p.~48), was answered for linear codes by M.~J. Adams \cite{adams-1986}: a subcode of index two of a binary linear code with covering radius \(R\) has covering radius at most \(2R+1\), which is sharp, and Adams derives a bound on the norm from it. Brualdi--Pless \cite{brualdi-pless-1990} and Calderbank \cite{calderbank-1990} extend the bound to subcodes of codimension \(i\), and Hou \cite{hou-1990} proves \(N\le3R-2\) for binary linear codes with \(R\ge3\). All of these papers state their results for linear codes. We found no published remark that Lemma~16 or Corollary~17 fails for non-linear \(C_0\), and no counterexample like the family in (ii) (medium confidence; the 1997 book \emph{Covering Codes} \cite{cohen-honkala-litsyn-lobstein-1997} could not be consulted). (corrected 2026-12-21: the literature check L-04 was run; the guessed attribution to Cohen--Lobstein--Sloane is wrong.)
+
+\textbf{Status.} Proof complete. This is a scope remark, not an error under the paper's own conventions.
+
+
+\section{Graham--Winkler 1985: \texorpdfstring{$\operatorname{cof}D(K_2)=-2$, not $2$}{cof D(K2) = -2, not 2} (\#81)}\label{sec:cofactor}
+
+\textbf{Setting.} \(D(G)\) is the distance matrix, and \(\operatorname{cof}(H)\) is the sum of the cofactors of \(D(H)\). Graham, Hoffman and Hosoya {[}GHH{]} (\emph{J. Graph Theory} 1 (1977) \cite{rlg-1977_01_distance_matrix}) prove \(\operatorname{cof}D(G)=\prod_k\operatorname{cof}D(G_k)\) and \(\det D(G)=\sum_k\det D(G_k)\prod_{i\ne k}\operatorname{cof}D(G_i)\) over the blocks \(G_k\).
+
+\textbf{What the paper states.} R. L. Graham and P. M. Winkler, \emph{On isometric embeddings of graphs}, Trans. AMS 288 (1985) 527--536 \cite{rlg-1985_06_isometric}, p.~532 (page image checked):
+
+\begin{quote}
+``Note that this result immediately implies (2) since any tree \(T_n\) with \(n\) edges has exactly \(n\) blocks, each being a single edge \(K_2\) having \(\det(D(K_2))=-1\), \(\operatorname{cof}(K_2)=2\).''
+\end{quote}
+
+\textbf{Correction.} \(D(K_2)=\begin{pmatrix}0&1\\1&0\end{pmatrix}\) has cofactors \(C_{11}=C_{22}=0\) and \(C_{12}=C_{21}=-1\), so \(\operatorname{cof}(K_2)=-2\). This is the value used in {[}GHH{]} itself (p.~88: ``cof \(D(G_0)=-2\), det \(D(G_0)=-1\)''). With \(-2\), the block formula gives \(\det D(T_n)=n(-1)(-2)^{n-1}=(-1)^n n2^{n-1}\), which is (2), the Graham--Pollak formula \cite{rlg-1971_05_loop_switching}, and \(\operatorname{cof}D(T_n)=(-2)^n\). With \(+2\) it would give \(-n2^{n-1}\), which is wrong in sign for every even \(n\). The script checks both identities on all 47 trees with at most 8 vertices in exact arithmetic. \emph{Script:} \texttt{E4-distance-cofactor.py} (quick 0.3 s, full 4.1 s).
+
+This is separate from the authors' 1986 corrigendum (Trans. AMS 294, p.~379) \cite{graham-winkler-1986-corrigendum}, which adds the factor \(V^2\) to Theorems 4--6 and does not touch this line.
+
+\textbf{Relation to the literature} (L-04). \sout{We found no reference. The literature checks did not cover this item.} We found no published correction of this line (medium--high confidence). The 1986 corrigendum does not touch it, and none of the papers citing Graham--Winkler that L-04 read repeats or corrects it. The value \(-2\) is the one in {[}GHH{]}, and it is also the case \(n=1\) of Corollary~5.6 of Doust--Weston \cite{doust-weston-2026}, who also prove the weighted form of Graham--Winkler's Theorem~6 with the factor \(V^2\) (their Theorem~3.5). (corrected 2026-12-21: the literature check L-04 was run.)
+
+\textbf{Status.} Proof complete (a \(2\times2\) computation).
+
+
+\section{Smaller slips}\label{sec:slips}
+
+Each row was found by an automated reader, is reproduced by our script \texttt{E5-small-slips.py} (quick 0.6 s, full 22 s), and was compared with the printed page. We excluded items covered by the authors' published errata (\texttt{sources/other/*errat*}) and items treated in the companion note \cite{companion-corrections}. Page numbers are those of the corpus copy. The corpus copy of 2002\_04 is a preprint.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+\caption{Smaller slips.}\label{tab:slips}\\
+\toprule
+\# & Paper & Location & Printed & Correct & Check \\
+\midrule\endfirsthead
+\toprule
+\# & Paper & Location & Printed & Correct & Check \\
+\midrule\endhead
+\bottomrule\endlastfoot
+S1 & Graham--Sloane, covering radius (1985) \cite{rlg-1985_01_covering_radius} & p.~23, example (c) & the \([12,5]\) code ``R = 4, norm 9'' & \(R=4\), norm \textbf{8} (\(N^{(i)}=8\) at every coordinate). The example's point survives: \(8>3+5-1\) still violates (33). & S1: exhaustive over \(\mathbb F_2^{12}\) \\
+S2 & Erdős--Graham, \emph{On products of factorials} (1976) \cite{rlg-1976_12_factorial_products} & p.~353, Table 1, row 323 & \(323!\,322!\,20!\,14!\,6!\) is a square & It is not (squarefree part \(30\)). With \(3!\) (or \(4!\)) in place of \(6!\) it is. The other nine rows are squares. & S2: Legendre exponents \\
+S3 & Graham--Rothschild, \emph{Ramsey theory} (1978) \cite{rlg-1978_02_ramsey_theory} & p.~93 & \(N(P_m,P_n)=m+[n/2]-1\) & Needs \(m\ge n\). \(N(P_3,P_5)=5\): colour \(K_4\) with a red perfect matching and a blue \(C_4\). The formula gives 4. & S3: all 2-colourings of \(K_4,K_5\) \\
+S4 & Chung--Diaconis--Graham--Mallows, permanents (1981) \cite{rlg-1981_09_permanents} & p.~136, Appendix & \(N(3,3,3;1,1,3)=48{,}284\) & \(48{,}384\) \((=216\cdot224)\). The printed value is not divisible by \(3!^3\). The other 33 entries on the page agree. & S4: Ryser's formula \\
+S5 & Graham--Yan, \emph{On the limit of a recurrence relation} (1999) \cite{rlg-1999_03_recurrence} & p.~93, Conjecture 1 & ``For any prime \(k\), the pair \((k,k+1)\) is a balanced pair'' & False: \((2,3)\) is not balanced (\(\sum c_i=4\) is not a multiple of \(4q=12\); the paper's Table II uses \((6,9)\)). With the rescaling of Theorem 6, \(k=3,7,11,13\) still fail. The reading ``\((q-1,q)\) for prime \(q\)'', which fits Table II, holds for \(q\le31\) and fails at \(q=37,43,61,67\). & S5: the paper's definition \\
+S6 & Chung--Erdős--Graham, \emph{On sparse sets hitting linear forms} (2002) \cite{rlg-2002_04_linear_forms} & p.~9, Theorem 3; p.~10, Table 2 & \(\sigma(1,2,3)>0.1990389\); \(f(24)=8\) & \(f(24)=7\) (other \(k\le25\) agree). \(\sigma(1,2,3)=0.19903424\ldots<0.1990389\). Found independently by Li--Li--Yang (arXiv:2612.11149, Dec.~2026, Lean-checked) \cite{li-li-yang-2026}, who give \(\sigma=0.19903424499\ldots\) (L-02). & S6: exact hitting sets; the \(\sigma\) bounds are in V-06 (not re-run here) \\
+S7 & Graham, \emph{On the growth of a van der Waerden-like function} (2006) \cite{rlg-2006_04_vdw} & p.~2, table & \(W(3,3)=6\) & \(W(3,3)=9\) (the classical \(W(2;3)\)). We did not re-check the other entries of the row. & S7: all colourings of \([8],[9]\) \\
+S8 & Butler--Graham, \emph{Shuffling with ordered cards} (2010) \cite{rlg-2010_08_shuffling} & p.~128, Conjecture 1 & the weight function of the §2.1 algorithm is symmetric & False for \(N=192\), \(k=6\): \(\varphi(i)+\varphi(191-i)=14\) except \(13\) at \(i=38,76,115,153\). True for all \(N\le120\). Our implementation reproduces the paper's Appendix (\(N=32\), \(k=4\)). & S8: the algorithm as printed \\
+S9 & Chung--Graham--Spiro, \emph{Slow Fibonacci walks} (2020) \cite{rlg-2020_01_fibonacci} & p.~170, Conjectures 8.2 and 8.4 & \(D_\ell=U_\ell\) for all \(\ell\); \(\lvert D_\ell(m)\rvert=\infty\) for \(m\in D_\ell\) & \textbf{Evidence only.} \(9\in U_4\) (from \(u=8\): \(8,11,14,16,17\)), but \(9\notin D_4\) for \(n\le3\cdot10^5\) (here) and \(n\le2\cdot10^6\) (batch-40 check). \(17\in D_7\) only at \(d=9\) and \(17\notin U_7\) in the same range. All exceptions sit at the start of the sequences, so ``for \(k\) large'' versions may hold. & S9: brute-force \(s(n)\) \\
+S10 & Buhler--Graham, \emph{Juggling patterns, passing, and posets} (2004) \cite{rlg-2004_05_juggling} & p.~114, second display & \(\sum_k\delta_P(k)\binom{b+k}{k}=\chi_{G_P}(b)\) & \(\binom{b+k}{n}\) in place of \(\binom{b+k}{k}\), as in the display just above it and in Theorem 12 (p.~115). As printed, the identity fails already for the 2-element chain: \(b+2\) against \(b^2\). The companion note~\cite{companion-corrections} uses Theorem 12. & S10: drops and colourings of small posets \\
+\end{longtable}}
+
+Two notes on the table:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{S6 and S9.} S6 is a genuine error in a stated theorem and is now in print (Li--Li--Yang). S9 is not a disproof. It shows only that, as literally stated with \(k\ge1\), the conjectures would need a \(9\) to appear in \(D_4\) beyond \(3\cdot10^5\).
+\item
+  \textbf{Not re-derived.} We did not re-derive the rigorous \(\sigma\) interval of S6. It rests on V-06 (\(\sigma\in[0.199034243,0.199034245]\)) and on Li--Li--Yang.
+\end{itemize}
+
+\appendix
+\section{Reproduction}\label{app:repro}
+
+The scripts are bundled with this note in the directory \texttt{code/} and are also on the project site, \url{https://www.tarab.ai/rongraham/}; \texttt{code/} is a verbatim copy, so in-file comments may refer to the project's folder layout. Each is a single standard-library Python~3 file that reads nothing from disk. Run it as \texttt{python3 code/<script> -\/-quick}; it prints a \texttt{PASS} line and exits~0. Without \texttt{-\/-quick} it runs the full check. The quick-mode times in \cref{tab:repro} were re-measured for this archive copy (wall clock, CPython~3.14, Apple-silicon laptop); the full-mode times are those stated in the text.
+
+\begin{table}[htbp]\centering\small
+\caption{Scripts, what they check, and running times.}\label{tab:repro}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}rr@{}}
+\toprule
+Script & What it checks & Quick & Full \\
+\midrule
+\texttt{E1-steiner-claim2.py} (\cref{sec:steiner}) & \cref{prop:fermat} numerically; the SMT of \cref{prop:smt} against all 15 full topologies; the savings, angles and later claims; the reader's first example & 0.3~s & 0.6~s \\
+\texttt{E3-covering-radius.py} (\cref{sec:extended,sec:lemma16}) & part (a): the block model, upper and lower bounds of \cref{thm:covering}, the deep hole; part (b): Lemma~16 for linear $C_0$, $n\le6$, and the non-linear family & 0.4~s & 6.8~s \\
+\texttt{E4-distance-cofactor.py} (\cref{sec:cofactor}) & $\operatorname{cof}D(K_2)=-2$; $\det D$ and $\operatorname{cof}D$ of all trees with at most 7 (quick) or 8 vertices & 0.3~s & 4.1~s \\
+\texttt{E5-small-slips.py} (\cref{sec:slips}) & rows S1--S10 of \cref{tab:slips} (the checks in its last column) & 0.7~s & 22~s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{sec:handbook} has no script: it rests on the page images and on Cantwell's theorem as read by L-02.
+
+\section*{Provenance}
+This work was carried out in the Tarab AI lab, as an extension of its papers experiment (\href{https://www.tarab.ai/papers.html}{tarab.ai/papers}); the experiment was designed and operated by Z\"uri Bar Yochay.  All reading, analysis, mathematical content, proofs, computations and writing are due to Claude, an AI model made by Anthropic: Claude Fable for the first 23 reading batches, Claude Opus from batch 24 on.  The papers studied are those on Graham's publication page at UCSD, \href{https://mathweb.ucsd.edu/~ronspubs/}{mathweb.ucsd.edu/\textasciitilde ronspubs}.  Texts CC~BY~4.0; code Apache-2.0.
+
+\bibliographystyle{plainurl}
+\bibliography{refs}
+
+\end{document}
